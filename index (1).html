@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kemlu RI — Indonesia Export Potential Dashboard (2020–2025)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Indonesia Export Potential Dashboard (2020–2025)</h1>
+      <p>Kementerian Luar Negeri RI • Analytic Engineer Technical Test • Source: kemlu_trade_db.csv (UN Comtrade)</p>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('overview', this)">1. Executive Overview</button>
+    <button class="tab" onclick="showTab('trends', this)">2. Export Trends</button>
+    <button class="tab" onclick="showTab('potential', this)">3. Export Potential &amp; Top 10</button>
+    <button class="tab" onclick="showTab('clusters', this)">4. ML Clustering (K-Means)</button>
+    <button class="tab" onclick="showTab('sensitivity', this)">5. Sensitivity &amp; Recommendations</button>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="overview">
+    <div class="grid-kpi">
+      <div class="card"><div class="kpi-label">Total Export (2020–2025)</div><div class="kpi-val" style="color:var(--accent)">$781.12B</div><div class="kpi-sub">5 Partner Countries</div></div>
+      <div class="card"><div class="kpi-label">Total Import (2020–2025)</div><div class="kpi-val" style="color:var(--amber)">$638.87B</div><div class="kpi-sub">55,223 Total Records</div></div>
+      <div class="card"><div class="kpi-label">Cumulative Trade Balance</div><div class="kpi-val" style="color:var(--green)">+$142.25B</div><div class="kpi-sub">Net Surplus (4 of 5 Partners)</div></div>
+      <div class="card"><div class="kpi-label">Unique HS-4 Commodities</div><div class="kpi-val">1,226</div><div class="kpi-sub">2,826 Full-6-Yr Export Pairs</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Yearly Export vs Import ($ Billions)</h3>
+        <canvas id="chartYear"></canvas>
+        <div class="qa-box"><b>Analytical Answer:</b> Exports peaked in <b>2022 ($155.22B)</b>, dipped in 2023 ($139.74B), and recovered steadily through <b>2025 ($144.13B)</b>. Surplus narrowed from $37.24B (2022) to $16.52B (2025) as imports grew faster.</div>
+      </div>
+      <div class="card">
+        <h3>Trade Performance by Partner ($ Billions)</h3>
+        <canvas id="chartPartner"></canvas>
+        <div class="qa-box"><b>Analytical Answer:</b> <b>USA (+$85.74B)</b> and <b>India (+$68.11B)</b> generate the largest surpluses. <b>China</b> is the largest export market ($346.30B) but the <b>only deficit partner (-$42.31B)</b>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRENDS -->
+  <section id="trends" class="hidden">
+    <div class="card">
+      <h3>Annual Export Trends by Partner Country ($ Billions)</h3>
+      <canvas id="chartTrend"></canvas>
+      <div class="qa-box"><b>Analytical Answer:</b> China drove the 2022 commodity boom and remains Indonesia's single largest destination, while the USA, Japan, and India provide diversified export demand across manufacturing and raw materials.</div>
+    </div>
+  </section>
+
+  <!-- TAB 3: EXPORT POTENTIAL -->
+  <section id="potential" class="hidden">
+    <div class="card" style="margin-bottom:16px">
+      <h3>Export Potential Matrix (Log Export Value vs Clipped CAGR %)</h3>
+      <label style="color:var(--muted);font-size:0.85rem">Filter Partner: </label>
+      <select id="partnerFilter" onchange="renderScatter()">
+        <option value="ALL">All Partners</option>
+        <option value="China">China</option>
+        <option value="USA">USA</option>
+        <option value="South Korea">South Korea</option>
+        <option value="India">India</option>
+        <option value="Japan">Japan</option>
+      </select>
+      <canvas id="chartScatter"></canvas>
+      <div class="qa-box"><b>Analytical Answer:</b> High-value commodities aren't always growing fast, and high-CAGR niche items often start from tiny bases. Combining <b>Value (35%) + CAGR (30%) + Consistency (20%) + Completeness (15%)</b> surfaces balanced priority targets.</div>
+    </div>
+    <div class="card">
+      <h3>Top 10 Priority Export Product–Country Pairs (2020–2025)</h3>
+      <table>
+        <thead><tr><th>Rank</th><th>Partner</th><th>HS</th><th>Commodity</th><th>Total Export</th><th>CAGR</th><th>Pos YoY</th><th>Score</th><th>Cluster</th></tr></thead>
+        <tbody id="top10Body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: CLUSTERS -->
+  <section id="clusters" class="hidden">
+    <div class="grid-kpi" id="clusterCards"></div>
+    <div class="card">
+      <h3>K-Means Cluster Personas (k=3, Z-Transformed / StandardScaler)</h3>
+      <canvas id="chartCluster"></canvas>
+      <div class="qa-box"><b>Analytical Answer:</b> Grouping all 2,826 export pairs into <b>k=3 clusters</b> highlights the trade-off between scale, growth, and consistency—separating core steady performers from high-volatility surges and slower/smaller legacy exports.</div>
+    </div>
+  </section>
+
+  <!-- TAB 5: SENSITIVITY -->
+  <section id="sensitivity" class="hidden">
+    <div class="card">
+      <h3>Top 5 Baseline vs 3 Stress Scenarios</h3>
+      <table>
+        <thead><tr><th>Partner &amp; HS</th><th>Baseline (2020–25)</th><th>S1: Drop 2025</th><th>S2: +100% China 2833</th><th>S3: Drop Consistency</th></tr></thead>
+        <tbody>
+          <tr><td><b>China — HS 2833</b></td><td>#1 (72.51)</td><td>#1 (72.30)</td><td>#1 (73.16)</td><td>#1 (73.13)</td></tr>
+          <tr><td><b>South Korea — HS 8507</b></td><td>#2 (69.42)</td><td>#6 (66.22)</td><td>#2 (69.42)</td><td>#8 (62.88)</td></tr>
+          <tr><td><b>USA — HS 9021</b></td><td>#3 (67.49)</td><td>#5 (66.44)</td><td>#3 (67.49)</td><td>#10 (62.25)</td></tr>
+          <tr><td><b>South Korea — HS 7601</b></td><td>#4 (67.06)</td><td>#16 (59.42)</td><td>#4 (67.06)</td><td>#16 (58.94)</td></tr>
+          <tr><td><b>USA — HS 8541</b></td><td>#5 (66.66)</td><td>#14 (60.33)</td><td>#5 (66.66)</td><td>#20 (58.43)</td></tr>
+        </tbody>
+      </table>
+      <div class="qa-box">
+        <b>Why Recommendations Changed &amp; Reliability:</b><br>
+        • <b>S1 (No 2025):</b> South Korea HS 7601 (#4→#16) and USA HS 8541 (#5→#14) drop sharply because their strongest surge happened in 2025.<br>
+        • <b>S2 (+100% spike on #1):</b> Ranks #2–#5 stay <b>completely unchanged</b> thanks to <code>log1p</code> scaling and quantile clipping.<br>
+        • <b>S3 (No Consistency):</b> Consistent growers fall (#2→#8, #5→#20), proving the consistency indicator prevents one-off spikes from displacing steady markets.
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
