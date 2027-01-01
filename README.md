@@ -71,3 +71,13 @@ Retrive the csv -> select attributes ( CAGR,Completeness,Consistenct,Total Expor
 
 
 
+
+
+
+
+i want to do this full in rapid miner (SOON!!)
+
+
+
+
+
