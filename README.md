@@ -18,6 +18,7 @@ NOTE IF YOU ARE USING A DIFFERENT CMD PLEASE OPEN DIRECTORY FIRST
     <img width="548" height="602" alt="image" src="https://github.com/user-attachments/assets/e2f65d14-9083-41b5-bcac-187daf8da44c" />
 
 #NOTE the ingestion logs doesnt needed for analytics
+
 11. After that, open mysql and export the data (drop table ingestion_logs; first)
 
 12. export the mysql as a csv so it can be used for analytical (kemlu_trade_db.csv)
