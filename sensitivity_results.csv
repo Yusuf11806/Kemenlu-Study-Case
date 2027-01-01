@@ -1,0 +1,21 @@
+Scenario,Rank,Partner,HS_Code,Produk_Label,Export_Potential_Score
+Baseline,1,China,7202,Ferro-alloys,0.5049800000220557
+Baseline,2,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.3602199687478202
+Baseline,3,China,808,"Apples, pears and quinces; fresh",0.33965268053861736
+Baseline,4,India,2842,"Salts of inorganic acids or peroxoacids, n.e.c. including aluminosilicates whether or not chemically defined, but excluding azides",0.338532570067258
+Baseline,5,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.33424441033345176
+S1_Drop_2025,1,China,7202,Ferro-alloys,0.5066400000214638
+S1_Drop_2025,2,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.38758195585204036
+S1_Drop_2025,3,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.35628924887194624
+S1_Drop_2025,4,China,2702,"Lignite; whether or not agglomerated, excluding jet",0.3430363893576668
+S1_Drop_2025,5,South Korea,3822,"Reagents; diagnostic or laboratory reagents on a backing and prepared diagnostic or laboratory reagents whether or not on a backing, other than those of heading no. 3002 or 3006; certified reference material",0.3400753458031731
+S2_Double_China_7202,1,China,7202,Ferro-alloys,0.5029000000253371
+S2_Double_China_7202,2,India,2842,"Salts of inorganic acids or peroxoacids, n.e.c. including aluminosilicates whether or not chemically defined, but excluding azides",0.3385302314358902
+S2_Double_China_7202,3,China,808,"Apples, pears and quinces; fresh",0.3364726143416399
+S2_Double_China_7202,4,USA,2507,Kaolin and other kaolinic clays; whether or not calcined,0.33215223937007493
+S2_Double_China_7202,5,South Korea,3822,"Reagents; diagnostic or laboratory reagents on a backing and prepared diagnostic or laboratory reagents whether or not on a backing, other than those of heading no. 3002 or 3006; certified reference material",0.3316062673361238
+S3_Drop_Consistency,1,China,7202,Ferro-alloys,0.6250000000275696
+S3_Drop_Consistency,2,China,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.4407749609347753
+S3_Drop_Consistency,3,India,2701,"Coal; briquettes, ovoids and similar solid fuels manufactured from coal",0.4178055129168147
+S3_Drop_Consistency,4,South Korea,3822,"Reagents; diagnostic or laboratory reagents on a backing and prepared diagnostic or laboratory reagents whether or not on a backing, other than those of heading no. 3002 or 3006; certified reference material",0.41496985935475555
+S3_Drop_Consistency,5,China,2702,"Lignite; whether or not agglomerated, excluding jet",0.4092187813920954
