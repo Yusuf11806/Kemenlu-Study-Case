@@ -17,5 +17,32 @@ NOTE IF YOU ARE USING A DIFFERENT CMD PLEASE OPEN DIRECTORY FIRST
 10. Data successfully ingest !!
     <img width="548" height="602" alt="image" src="https://github.com/user-attachments/assets/e2f65d14-9083-41b5-bcac-187daf8da44c" />
 
+#NOTE the ingestion logs doesnt needed for analytics
 11. After that, open mysql and export the data (drop table ingestion_logs; first)
-12. export the mysql as a csv so it can be used for analytical
+12. export the mysql as a csv so it can be used for analytical (kemlu_trade_db.csv)
+13. Now, the data needs to be analytic im using a language and tool , python to make some features and rapidminer for the classifier
+14. for the python im using panda
+15. make sure the ipynb and the csv file in the same location
+16. preprocessing : 
+    a. preview the data 
+    b. check duplicate
+    c. check missing value
+    d. know all the column
+    e. data type inconsistency fix (year and trade to numeric)
+    f. sort data ascending from year
+    8. normalize data 
+    h. using 4 indicator that can be used (Collapse the yearly trade rows into one summary row per column pair, and computing 4 indicator)
+    i. Normalize indicator
+17. after that we only use the top 5 data 
+18. now we compute the indicator across all available year
+19. normalize the column 
+20. export the clean data into csv so that can be used for clustering in rapidminer
+21. make scenarios evaluate the consistency of the value(real world differences)
+scenario 1 : the recent years (2025) drop, the top 5 that has been made previously dropped or not
+scenario 2 : if the data suddenly have a spike(down or up) in one value
+scenario 3 : if one indicator removed in this case i removed consistency
+and comparing all the scenario to make the sensitivity result and save this into csv (gonna be used for the clustering in rapidminer)
+
+
+
+
