@@ -11,6 +11,11 @@
 NOTE : IF DONT WANT TO USE THE PYTHON FOR MAKING DATABASE WE CAN SIMPLY PUT THE SQL IN THE MYSQL
 7. now, back to the comtrade app, copy your own api like this  https://comtradeapi.un.org/data/v1/get/C/A/HS?period=2025,2024,2023,2022,2021,2020&reporterCode=360&partnerCode=156,392,699,842,410&flowCode=X,M&cmdCode=AG4&customsCode=C00&motCode=0&partner2Code=0&breakdownMode=plus&includeDesc=True&subscription-key=your-subscription-key
 8. Now use the python code that i have made to ingest the code from the web using api i have saved (u have to logged into the us comtrade to get the api
-9. Run this **set COMTRADE_API_KEY=349cf65116fbd09582e2104c0e1f4f6c
-python ingest.py**
+9. Run this set COMTRADE_API_KEY=349cf65116fbd09582e2104c0e1f4f6c
+python ingest.py
 NOTE IF YOU ARE USING A DIFFERENT CMD PLEASE OPEN DIRECTORY FIRST
+10. Data successfully ingest !!
+    <img width="548" height="602" alt="image" src="https://github.com/user-attachments/assets/e2f65d14-9083-41b5-bcac-187daf8da44c" />
+
+11. After that, open mysql and export the data (drop table ingestion_logs; first)
+12. export the mysql as a csv so it can be used for analytical
