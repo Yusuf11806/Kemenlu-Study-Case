@@ -55,6 +55,19 @@ scenario 3 : if one indicator removed in this case i removed consistency
 and comparing all the scenario to make the sensitivity result and save this into csv (gonna be used for the clustering in rapidminer)
 
 
+Now, using rapidminer we can do the analytics using the kmeans algorithm and random forest
+K-means use to solve multi metric trade off
+and random forest use to predict growth from 2020-2024 until 2025 (note that in this case its mentioned that high export value doesn't guarantee growth, and high growth doesn't guarantee stability)
+and for random forest making label is needed
+
+RAPIDMINER
+
+<img width="1128" height="322" alt="image" src="https://github.com/user-attachments/assets/676a4860-c47a-4311-a731-808e4449fb75" />
+
+
+Retrive the csv -> select attributes ( CAGR,Completeness,Consistenct,Total Export Value) -> Replace missing value (average, to prevent leakage) -> Normalized(Z-transformation)-> clustering k means (k = 3, euclidian distance)-> performance-> and dont forget to save to csv as (Kmeans) so it can be used for the dashboard.
+
+
 
 
 
