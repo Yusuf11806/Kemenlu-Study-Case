@@ -1,0 +1,21 @@
+Scenario,Rank,Partner,HS_Code,Produk_Label,Export_Potential_Score
+Baseline,1,USA,3801,"Artificial graphite; colloidal or semi-colloidal graphite; preparations based on graphite or other carbon in the form of pastes, blocks, plates or other semi-manufactures",0.8025209699460661
+Baseline,2,USA,2853,"Phosphides, chemically defined or not, not ferrophosphorus; other inorganic compounds n.e.c. (including distilled, conductivity water and water of like purity); liquid air, rare gases removed or not; compressed air; amalgams, not precious metal amalgams",0.7504795399578584
+Baseline,3,China,2833,Sulphates; alums; peroxosulphates (persulphates),0.7456973858158681
+Baseline,4,USA,8460,"Machine-tools; for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products",0.7116643170757554
+Baseline,5,India,0708,"Leguminous vegetables; shelled or unshelled, fresh or chilled",0.6980332541749005
+S1_Drop_2025,1,India,7502,Nickel; unwrought,0.7810870298606015
+S1_Drop_2025,2,China,7502,Nickel; unwrought,0.744148759542051
+S1_Drop_2025,3,China,2833,Sulphates; alums; peroxosulphates (persulphates),0.7406960657248381
+S1_Drop_2025,4,USA,8108,"Titanium; articles thereof, including waste and scrap",0.7339266346306886
+S1_Drop_2025,5,USA,8460,"Machine-tools; for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products",0.7238196387278205
+S2_Double_USA_3801,1,USA,3801,"Artificial graphite; colloidal or semi-colloidal graphite; preparations based on graphite or other carbon in the form of pastes, blocks, plates or other semi-manufactures",0.8123862786042632
+S2_Double_USA_3801,2,USA,2853,"Phosphides, chemically defined or not, not ferrophosphorus; other inorganic compounds n.e.c. (including distilled, conductivity water and water of like purity); liquid air, rare gases removed or not; compressed air; amalgams, not precious metal amalgams",0.7504795399578584
+S2_Double_USA_3801,3,China,2833,Sulphates; alums; peroxosulphates (persulphates),0.7456973858158681
+S2_Double_USA_3801,4,USA,8460,"Machine-tools; for deburring, sharpening, grinding, honing, lapping, polishing or otherwise finishing metal, sintered metal carbides or cermets by means of grinding stones, abrasives or polishing products",0.7116643170757554
+S2_Double_USA_3801,5,India,0708,"Leguminous vegetables; shelled or unshelled, fresh or chilled",0.6980332541749005
+S3_Drop_Consistency,1,China,2833,Sulphates; alums; peroxosulphates (persulphates),0.9321217322698352
+S3_Drop_Consistency,2,USA,2835,"Phosphinates (hypophosphites), phosphonates (phosphites), and phosphates; and polyphosphates, whether or not chemically defined",0.8466012910572547
+S3_Drop_Consistency,3,South Korea,2825,"Hydrazine and hydroxylamine and their inorganic salts; other inorganic bases; other metal oxides, hydroxides and peroxides",0.8239206285098495
+S3_Drop_Consistency,4,South Korea,2853,"Phosphides, chemically defined or not, not ferrophosphorus; other inorganic compounds n.e.c. (including distilled, conductivity water and water of like purity); liquid air, rare gases removed or not; compressed air; amalgams, not precious metal amalgams",0.7884189964443963
+S3_Drop_Consistency,5,South Korea,3822,"Reagents; diagnostic or laboratory reagents on a backing and prepared diagnostic or laboratory reagents whether or not on a backing, other than those of heading no. 3002 or 3006; certified reference material",0.7776701276508736
