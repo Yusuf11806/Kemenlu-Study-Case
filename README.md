@@ -199,3 +199,18 @@ India: $106,130,305,250.22
 South Korea: $59,521,732,330.96
 
 Key Recommendation Takeaway: Prioritize South Korea (HS 8507) and USA (HS 8543) for immediate export expansion—both combine billion-dollar scale, realistic 2020 baselines, and high growth stability. Treat China (HS 2833) with caution when interpreting raw growth percentages due to its $1.04 starting value in 2020.****
+
+
+my actual analytics
+
+<img width="1247" height="827" alt="image" src="https://github.com/user-attachments/assets/b649988d-8f20-4dcb-a3c6-f0e3c0721dcf" />
+
+<img width="1253" height="727" alt="image" src="https://github.com/user-attachments/assets/24a430d0-2187-4e4b-9b39-162b1ef12bbf" />
+
+<img width="1227" height="893" alt="image" src="https://github.com/user-attachments/assets/957f3d06-ff02-451a-81ad-c62ef195ceb0" />
+
+<img width="1268" height="872" alt="image" src="https://github.com/user-attachments/assets/fd5f42c1-8110-40d0-9042-e02677285ad7" />
+
+<img width="1247" height="721" alt="image" src="https://github.com/user-attachments/assets/efec32e4-11c9-4c79-8e33-cda3b6b97550" />
+
+
