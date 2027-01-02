@@ -108,6 +108,28 @@
       </div>
     </div>
   </section>
+
+<section id="ai-assistant" class="hidden">
+  <div class="card">
+    <h3>AI Trade Assistant (Prototipe Berbasis Web)</h3>
+    <p style="color:var(--muted);font-size:0.88rem;margin-bottom:12px;">
+      Tanyakan tentang ringkasan ekspor, alasan rekomendasi produk/negara, klaster K-Means, atau uji sensitivitas.
+    </p>
+    <div class="chat-quick">
+      <button type="button" onclick="askPreset('Kenapa China HS 2833 jadi peringkat #1?')">Kenapa China HS 2833 #1?</button>
+      <button type="button" onclick="askPreset('Bagaimana performa perdagangan dengan China?')">Performa China</button>
+      <button type="button" onclick="askPreset('Jelaskan hasil klaster K-Means')">Jelaskan Klaster K-Means</button>
+      <button type="button" onclick="askPreset('Apa efek skenario S1 dan S3?')">Efek Uji Sensitivitas</button>
+    </div>
+    <div id="chatBox" class="chat-box">
+      <div class="msg bot">Halo! Saya AI Trade Assistant untuk dashboard Kemlu RI (2020–2025). Pilih pertanyaan cepat di atas atau ketik pertanyaan Anda di bawah.</div>
+    </div>
+    <form class="chat-input-row" onsubmit="sendChat(event)">
+      <input id="chatInput" type="text" placeholder="Contoh: Kenapa South Korea HS 8507 direkomendasikan?" autocomplete="off" />
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+</section>
 </div>
 
 <script src="script.js"></script>
