@@ -160,41 +160,37 @@ function sendChat(e) {
 }
 
 function generateAIReply(q) {
-
-  const matchedItem = DATA.top10.find(r => q.includes(r.HS_Code) || q.includes(r.Partner.toLowerCase()) && q.includes(r.HS_Code));
-  if (matchedItem || q.includes('2833') || q.includes('peringkat #1') || q.includes('rekomendasi')) {
+  const matchedItem = DATA.top10.find(r => q.includes(r.HS_Code) || (q.includes(r.Partner.toLowerCase()) && q.includes(r.HS_Code)));
+  if (matchedItem || q.includes('2833') || q.includes('rank #1') || q.includes('ranked #1') || q.includes('recommend')) {
     const r = matchedItem || DATA.top10[0];
-    return `<b>Rekomendasi #${r.rank}: ${r.Partner} — HS ${r.HS_Code}</b><br>` +
-      `Produk: ${r.Produk_Label}.<br>` +
-      `Alasan direkomendasikan:<br>` +
-      `• <b>Skor Potensi:</b> ${r.score} (gabungan Value 35%, CAGR 30%, Consistency 20%, Completeness 15%).<br>` +
-      `• <b>Total Ekspor (2020–2025):</b> $${r.total_export_m.toLocaleString()}M.<br>` +
-      `• <b>Pertumbuhan (Clipped CAGR):</b> ${r.cagr_pct}% dengan konsistensi positif YoY <b>${r.pos_yoy_pct}%</b>.<br>` +
-      `• <b>Klaster K-Means:</b> Cluster ${r.cluster}.`;
+    return `<b>Recommendation #${r.rank}: ${r.Partner} — HS ${r.HS_Code}</b><br>` +
+      `Product: ${r.Produk_Label}.<br>` +
+      `Why it is recommended:<br>` +
+      `• <b>Potential Score:</b> ${r.score} (Value 35%, CAGR 30%, Consistency 20%, Completeness 15%).<br>` +
+      `• <b>Total Export (2020–2025):</b> $${r.total_export_m.toLocaleString()}M.<br>` +
+      `• <b>Growth (Clipped CAGR):</b> ${r.cagr_pct}% with <b>${r.pos_yoy_pct}%</b> positive YoY consistency.<br>` +
+      `• <b>K-Means Cluster:</b> Cluster ${r.cluster}.`;
   }
-
 
   const p = DATA.partners.find(x => q.includes(x.Partner.toLowerCase()));
   if (p) {
-    const status = p.Balance_B >= 0 ? 'surplus' : 'defisit';
-    return `<b>Performa Perdagangan: ${p.Partner} (2020–2025)</b><br>` +
-      `• Ekspor: <b>$${p.Export_B}B</b> | Impor: <b>$${p.Import_B}B</b><br>` +
-      `• Neraca Perdagangan: <b>${p.Balance_B >= 0 ? '+' : ''}$${p.Balance_B}B (${status})</b>.`;
+    const status = p.Balance_B >= 0 ? 'surplus' : 'deficit';
+    return `<b>Trade Performance: ${p.Partner} (2020–2025)</b><br>` +
+      `• Export: <b>$${p.Export_B}B</b> | Import: <b>$${p.Import_B}B</b><br>` +
+      `• Trade Balance: <b>${p.Balance_B >= 0 ? '+' : ''}$${p.Balance_B}B (${status})</b>.`;
   }
 
-  if (q.includes('klaster') || q.includes('cluster') || q.includes('k-means')) {
-    return `<b>Ringkasan K-Means Clustering (k=3, StandardScaler):</b><br>` +
-      DATA.clusters.map(c => `• <b>Cluster ${c.cluster}:</b> ${c.count} pasangan, avg ekspor $${c.avg_export_m}M, avg CAGR ${c.avg_cagr_pct}%, avg YoY positif ${c.avg_pos_yoy}%, avg skor ${c.avg_score}.`).join('<br>');
+  if (q.includes('cluster') || q.includes('k-means')) {
+    return `<b>K-Means Clustering Summary (k=3, StandardScaler):</b><br>` +
+      DATA.clusters.map(c => `• <b>Cluster ${c.cluster}:</b> ${c.count} pairs, avg export $${c.avg_export_m}M, avg CAGR ${c.avg_cagr_pct}%, avg positive YoY ${c.avg_pos_yoy}%, avg score ${c.avg_score}.`).join('<br>');
   }
 
-
-  if (q.includes('sensitivitas') || q.includes('s1') || q.includes('s2') || q.includes('s3')) {
-    return `<b>Hasil Uji Sensitivitas:</b><br>` +
-      `• <b>S1 (Drop 2025):</b> China HS 2833 tetap #1 (72.30). South Korea HS 7601 turun tajam (#4 → #16) dan USA HS 8541 (#5 → #14) karena lonjakan utamanya terjadi di 2025.<br>` +
-      `• <b>S2 (+100% spike China HS 2833):</b> Peringkat #2–#5 tidak berubah berkat transformasi <code>log1p</code> dan quantile clipping.<br>` +
-      `• <b>S3 (Drop Consistency):</b> Produk yang konsisten seperti South Korea HS 8507 (#2 → #8) dan USA HS 8541 (#5 → #20) turun tajam.`;
+  if (q.includes('sensitivity') || q.includes('scenario') || q.includes('s1') || q.includes('s2') || q.includes('s3')) {
+    return `<b>Sensitivity Test Results:</b><br>` +
+      `• <b>S1 (Drop 2025):</b> China HS 2833 stays #1 (72.30). South Korea HS 7601 drops sharply (#4 → #16) and USA HS 8541 falls (#5 → #14) because their strongest surge occurred in 2025.<br>` +
+      `• <b>S2 (+100% spike on China HS 2833):</b> Ranks #2–#5 remain unchanged thanks to <code>log1p</code> scaling and quantile clipping.<br>` +
+      `• <b>S3 (Drop Consistency):</b> Consistent growers like South Korea HS 8507 (#2 → #8) and USA HS 8541 (#5 → #20) drop sharply.`;
   }
 
-
-  return `Total ekspor 2020–2025 adalah <b>$${DATA.kpis.total_export_b}B</b> dan impor <b>$${DATA.kpis.total_import_b}B</b> (surplus <b>+$${DATA.kpis.trade_balance_b}B</b>) dari <b>${DATA.kpis.unique_hs}</b> komoditas HS-4. Coba tanyakan spesifik seperti <i>"Kenapa China HS 2833 #1?"</i> atau <i>"Performa India"</i>.`;
+  return `Total exports for 2020–2025 are <b>$${DATA.kpis.total_export_b}B</b> and imports are <b>$${DATA.kpis.total_import_b}B</b> (surplus <b>+$${DATA.kpis.trade_balance_b}B</b>) across <b>${DATA.kpis.unique_hs}</b> HS-4 commodities. Try asking something specific like <i>"Why is China HS 2833 ranked #1?"</i> or <i>"India performance"</i>.`;
 }
