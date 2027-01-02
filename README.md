@@ -213,4 +213,9 @@ my actual analytics
 
 <img width="1247" height="721" alt="image" src="https://github.com/user-attachments/assets/efec32e4-11c9-4c79-8e33-cda3b6b97550" />
 
+Now for the comparison
 
+for total export from 2020-2025 it has the exact match, rank 1,2 and 4 also match between each indicators, except in usa there is a difference for USA in AI answer USA is not in the top 5 but in my answer it is in top 3 this may occured because there can be formula weighting difference between AI and my analytics
+
+
+and potential error identified is there can be a base effect blindness where taking raw percentage without inspecting the denominator and how to mitigate this is to always pass on the 2020 value 2025 value and cagr clipped to AI and trigger a wrarning when 2020<10.0000,  after this can be happend is aggregation drift where LLMs cannot sum 55k++ rows or compute exact 5 year cagrs, they approximate totals and how to mitigate this, offload all math to sql or python and force the ai to quote only the compute valuse, external knowledge leakage can also occure that can make error when answering general real world trade stats, and to mitigate this we can explicitly bind responses to based on processed dataset and refuse to invert figure when hs code is missintg, and also ai can be over confident casual claims when ai claining why export spike wgeb tge csv only contains numerice trade value by year, and mitigate this by instructing the ai to separate observer quantitative drives from external hypotesis that needed manual policy verification
