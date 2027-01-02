@@ -7,6 +7,7 @@ Creator using a single ai agent to help make this (Gemini Pro)
 1. For this study case im using the api that i got from '**https://comtrade.un.org/en/trade-statistics**' with the web settings like this
 <img width="1346" height="1125" alt="image" src="https://github.com/user-attachments/assets/62666200-f82f-4e0b-a879-080d5d41e0a6" />
 2. Make a sql file that fill with empty databases (i make the name as data.sql, just download it from me)
+
 3. now open mysql (im using xampp)
 <img width="827" height="500" alt="image" src="https://github.com/user-attachments/assets/a2fd3724-8a04-4a20-ae61-073fbbecdb33" />
 
