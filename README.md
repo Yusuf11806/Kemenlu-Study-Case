@@ -76,4 +76,61 @@ after the dashboard for all the question im making the ai assistant using gemini
 
 
 
+**NOW FOR THE QUESTIONS : **
+1. a. Im using API from UN Comtrade and using python to ingest the data from UN Comtrade
+   b. the data has been ingest without duplication as seen in the ipynb that the data has 0 duplication and 0 missing value(using not null and on duplicate key update)
+   c. The system know the failure when ingesting is when the request to the api is error so that it return error and keep requesting until it sucessful
+   d. ingestion logs available in the database kemlu_trade_db.csv
+2. A. the indicator that are being used are Total export value, clipped cagr(export growth),consistency and Data Completeness and the five combination that can be used are
 
+<img width="1487" height="307" alt="image" src="https://github.com/user-attachments/assets/86128628-9a86-4fc0-a25d-e692d9193671" />
+
+every indicator can help balancing so that the recommendation result didnot fall into false result like only choose product that value big or just choose small product that suddenly growth a lot.
+B.Data mining
+a. for this problem im using clustering with k means method where the k = 3 so that we can maping every profile of export market objectively ( the dataset is too big to evaluate one by one), other than that lookung at the export value or growth separately often cause a bias. why usibg k means because the data doesnt have a label so clustering can be used to catch pattern in export data. k means also not too hard, and quick on thousands of data , easy to interpreted by stakeholder
+
+b.preprocessing:
+1. data cleaning (checking duplicate and missing value, standarized type and format so no error, and filtering attributes only use export)
+2. aggregate and feature engineering, making total export value with summing export value from 2020-2025, making CAGR(growth), consistency and completeness and score
+3. CAGR score gas an extreme outlier that clip using quantile clipping
+4. Preparing data for rapidminer(csv)
+
+in rapid miner
+1. retrieve data (feature for clustering)
+2. select role (partner into id)
+3. select attribute(cagr_clipped, completeness, consistenct,totalvalue export)
+4. normalized (Z-transformation)
+5. k-means(k =3, max runs 10, and using euclidian distance)
+6. clustering performance(davies bouldin)
+7. write csv
+
+c. parameter 
+like in rapidminer the parameter is cluster count k =3 using euclidian distance where it has been normalized, attribite that used is cagr clipped consistency completeness and export value
+evaluate 
+using the performance classification in rapid miner by looking at davies bouldin index where if it close to 0 it is a good model
+and for business checking average each cluster to make sure that the cluster has a different characterisctic and domainly logic]
+
+d. method limit interpretation
+k means force every data to get into one of the 3 cluster with simmetrical asssumption wben the size of cluster in real life market is not balance. this method only read historical pattern without put any external factor like tax,the sensitifity of cagr will have a spike before clipped using quantile clipping.
+
+C. evaluate analysis
+
+Baseline vs the 3 scenario
+
+<img width="1175" height="340" alt="image" src="https://github.com/user-attachments/assets/045ea4cf-eb96-4010-bc29-334d1849e645" />
+
+
+in scenario 1 when data from 2025 dropped, theres a significant changes where the first rank still the same but the next years change lioke in south korea the rank dropped from 4 into 16 and usa from 5 to 14, this happend because the data has it big growth happend in 2025 
+
+in scenario 2 one of the export spike 100%, nothing happend the rank stays the smae because every export value has been transform and cagr value has been clipped so that this can reduce the outlier even when it happend 100% spike on one commodity 
+
+in scenario 3 when the consistency dropped, a significant cahnges happened where china still the same in 1 place but soutch korea drop from 2 into 8 and USA from 5 to 20, occured beacuse all of the weight has been denormalized into export alue and data completeness. so that, product that has a stable growth but low voitaile lost its advantage and replace by product that has a sudden spike cagr
+
+these analytics can be trust for the begining with some notes that this analytics have high robustness againts outliers, depending on data completeness and the indicatior design role is crucial.
+
+3. for dashboard can be seen at 
+ https://kemenlu-study-case.vercel.app/ 
+
+4. for AI feature prototype that can be used is a chatbot that can be used for clustering otomatically, showing user the data from each country one by one each year, export value, performance, why country rank that way, what is the k means clustering, sensitivity effect
+
+and for the AI answer for this 
