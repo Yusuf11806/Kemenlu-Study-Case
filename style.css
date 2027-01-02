@@ -164,3 +164,13 @@ select {
 canvas {
   max-height: 300px;
 }
+.chat-quick { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.chat-quick button { background: #eff6ff; color: var(--navy-dark); border: 1px solid var(--border); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+.chat-quick button:hover { background: #dbeafe; }
+.chat-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 14px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.msg { padding: 10px 14px; border-radius: 8px; max-width: 85%; font-size: 0.92rem; line-height: 1.45; }
+.msg.user { background: var(--navy); color: #ffffff; align-self: flex-end; }
+.msg.bot { background: #eff6ff; color: var(--text); border: 1px solid #bfdbfe; align-self: flex-start; }
+.chat-input-row { display: flex; gap: 8px; }
+.chat-input-row input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.92rem; }
+.chat-input-row button { background: var(--navy); color: #ffffff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600; }
