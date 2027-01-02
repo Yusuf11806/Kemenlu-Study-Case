@@ -1,4 +1,9 @@
 # Kemenlu-Study-Case
+
+NOTE : THIS PROJECT DONE WITH AI HELP (IN HELPING TO FIX ERROR THAT CAN BE HAPPENED IN CODE, EVERY OTHER IDEAS ARE FROM THE CREATOR) 
+Creator using a single ai agent to help make this (Gemini Pro)
+
+
 1. For this study case im using the api that i got from '**https://comtrade.un.org/en/trade-statistics**' with the web settings like this
 <img width="1346" height="1125" alt="image" src="https://github.com/user-attachments/assets/62666200-f82f-4e0b-a879-080d5d41e0a6" />
 2. Make a sql file that fill with empty databases (i make the name as data.sql, just download it from me)
@@ -66,7 +71,7 @@ RAPIDMINER
 Retrive the csv -> setrole (partner = id) -> select attributes (CAGR_Clipped,Completeness,Consistenct,Log_Export_Value) -> Replace missing value (standard k means) -> Normalized(Z-transformation)-> clustering k means (k = 3, euclidian distance)-> performance-> and dont forget to save to csv as (Kmeans) so it can be used for the dashboard.
 
 and for dashboard im using html css and js
-
+after the dashboard for all the question im making the ai assistant using gemini 
 
 
 
