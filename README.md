@@ -142,7 +142,7 @@ CHATGPT ANSWER
 <img width="1167" height="667" alt="image" src="https://github.com/user-attachments/assets/1339d935-cfcc-4db8-b5b9-4fb5e94812bd" />
 
 GEMINI ANSWER
-**Top Export Potential Analysis (2020–2025)
+****Top Export Potential Analysis (2020–2025)
 
 Based on the kemlu_trade_db.csv dataset (55,223 rows across 5 partner countries and 1,226 HS-4 commodities), here are the top 5 priority export combinations ranked by Export Potential Score (40% Log Total Export Value, 30% Quantile-Clipped CAGR, 20% YoY Consistency, 10% Data Completeness):
 
@@ -198,4 +198,4 @@ India: $106,130,305,250.22
 
 South Korea: $59,521,732,330.96
 
-Key Recommendation Takeaway: Prioritize South Korea (HS 8507) and USA (HS 8543) for immediate export expansion—both combine billion-dollar scale, realistic 2020 baselines, and high growth stability. Treat China (HS 2833) with caution when interpreting raw growth percentages due to its $1.04 starting value in 2020.**
+Key Recommendation Takeaway: Prioritize South Korea (HS 8507) and USA (HS 8543) for immediate export expansion—both combine billion-dollar scale, realistic 2020 baselines, and high growth stability. Treat China (HS 2833) with caution when interpreting raw growth percentages due to its $1.04 starting value in 2020.****
