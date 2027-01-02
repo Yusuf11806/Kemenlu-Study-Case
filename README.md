@@ -133,4 +133,9 @@ these analytics can be trust for the begining with some notes that this analytic
 
 4. for AI feature prototype that can be used is a chatbot that can be used for clustering otomatically, showing user the data from each country one by one each year, export value, performance, why country rank that way, what is the k means clustering, sensitivity effect
 
-and for the AI answer for this 
+<img width="1632" height="725" alt="image" src="https://github.com/user-attachments/assets/88c5580f-5a26-42c4-bbd7-da0cda20ea81" />
+
+
+and for the AI answer for this im using two AIs Gemini and ChatGPT
+
+
